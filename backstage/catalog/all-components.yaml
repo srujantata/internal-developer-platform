@@ -1,0 +1,60 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: devops-platform
+spec:
+  description: The core DevOps platform components and services.
+  owner: engineering
+
+components:
+- apiVersion: backstage.io/v1alpha1
+  kind: Resource
+  metadata:
+    name: aws-eks-platform
+    title: AWS EKS Platform
+    description: Infrastructure for managing AWS EKS clusters.
+    owner: infrastructure
+  spec:
+    type: infrastructure
+
+- apiVersion: backstage.io/v1alpha1
+  kind: Component
+  metadata:
+    name: devops-toolchain-helm
+    title: DevOps Toolchain Helm
+    description: Service for deploying and managing applications using Helm charts.
+    owner: engineering
+  spec:
+    type: service
+    lifecycle: production
+
+- apiVersion: backstage.io/v1alpha1
+  kind: Component
+  metadata:
+    name: infra-prompt-engine
+    title: Infra Prompt Engine
+    description: Service for generating infrastructure as code using AI.
+    owner: ai-platform
+  spec:
+    type: service
+    system: ai-platform
+
+- apiVersion: backstage.io/v1alpha1
+  kind: Component
+  metadata:
+    name: github-actions-iac
+    title: GitHub Actions IaC
+    description: Library for automating infrastructure as code with GitHub Actions.
+    owner: engineering
+  spec:
+    type: library
+
+- apiVersion: backstage.io/v1alpha1
+  kind: Component
+  metadata:
+    name: dr-failover-runbook
+    title: DR Failover Runbook
+    description: Documentation for disaster recovery failover procedures.
+    owner: operations
+  spec:
+    type: documentation

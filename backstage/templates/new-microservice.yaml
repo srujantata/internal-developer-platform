@@ -1,0 +1,79 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: microservice-template
+  title: Microservice Template
+  description: Create a new microservice project
+spec:
+  parameters:
+    - title: Project Information
+      properties:
+        name:
+          type: string
+          title: Microservice Name
+          description: The name of the microservice
+        description:
+          type: string
+          title: Description
+          description: A brief description of what the microservice does
+        language:
+          type: string
+          title: Programming Language
+          enum:
+            - python
+            - nodejs
+            - go
+          default: python
+        team:
+          type: string
+          title: Owner Team
+          description: The team that owns this microservice
+        deployEnvironments:
+          type: array
+          title: Deployment Environments
+          items:
+            type: string
+            enum:
+              - dev
+              - staging
+              - prod
+          default: ["dev"]
+  steps:
+    - id: fetch-base-template
+      name: Fetch Base Template
+      action: fetch:template
+      input:
+        url: https://github.com/your-org/microservice-base-template.git
+        targetPath: ./base-template
+
+    - id: create-github-repo
+      name: Create GitHub Repo
+      action: publish:github
+      input:
+        repoUrl: "https://github.com/${{ parameters.owner }}/${{ parameters.name }}"
+        description: ${{ parameters.description }}
+        private: false
+
+    - id: register-component-in-backstage
+      name: Register Component in Backstage Catalog
+      action: backstage:register-component
+      input:
+        catalogInfoFile: ./catalog-info.yaml
+        repoUrl: "https://github.com/${{ parameters.owner }}/${{ parameters.name }}"
+        description: ${{ parameters.description }}
+        owner: ${{ parameters.team }}
+
+    - id: create-argocd-application
+      name: Create ArgoCD Application
+      action: argocd:create-app
+      input:
+        appUrl: "https://github.com/${{ parameters.owner }}/${{ parameters.name }}"
+        environments: ${{ parameters.deployEnvironments }}
+        targetNamespace: default
+
+    - id: create-slack-channel-notification
+      name: Create Slack Channel Notification
+      action: slack:notify
+      input:
+        channel: "#team-${{ parameters.team }}"
+        message: "New microservice created: ${{

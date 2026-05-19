@@ -1,0 +1,50 @@
+app:
+  title: srujantata-platform DevOps Platform
+  description: A unified platform for development and operations
+
+integrations:
+  github:
+    - host: github.com
+      token: ${GITHUB_TOKEN}
+  aws:
+    accessKeyId: ${AWS_ACCESS_KEY_ID}
+    secretAccessKey: ${AWS_SECRET_ACCESS_KEY}
+
+catalog:
+  locations:
+    - type: file
+      target: ./catalog-info.yaml
+
+auth:
+  providers:
+    github:
+      development:
+        clientId: ${GITHUB_CLIENT_ID}
+        clientSecret: ${GITHUB_CLIENT_SECRET}
+
+techdocs:
+  builder: local
+  publisher:
+    type: local
+
+kubernetes:
+  serviceAccountToken: ${KUBERNETES_SERVICE_ACCOUNT_TOKEN}
+  clusterUrls:
+    - https://devops-poc.us-east-1.eks.amazonaws.com
+
+backend:
+  database:
+    client: pg
+    connection: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+
+plugins:
+  catalog:
+    enabled: true
+  scaffolder:
+    enabled: true
+  techdocs:
+    enabled: true
+  kubernetes:
+    enabled: true
+  cost-insights:
+    enabled: true

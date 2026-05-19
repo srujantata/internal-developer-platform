@@ -1,0 +1,18 @@
+site_name: DevOps Platform
+docs_dir: docs/
+theme:
+  name: material
+nav:
+  - Overview
+  - Architecture
+  - Deploying Tools
+  - AI Administration (prompt engine)
+  - DR Runbook
+  - Cost Guide
+  - API Reference
+plugins:
+  - techdocs-core
+markdown_extensions:
+  - admonition
+  - codehilite
+  - toc
